@@ -1,0 +1,15 @@
+# Base de données & Cache
+pymongo==4.8.0              # Soukaina (MongoDB)
+chromadb==0.5.5             # Aya (ChromaDB)
+sentence-transformers==3.0.1 # Aya (Modèle d'Embeddings IA)
+redis==5.0.8                # Karima (Redis)
+neo4j==5.23.1               # Hajar (Neo4j)
+
+# Interface & Utilitaires
+streamlit==1.37.1           # Interface web finale (Commun)
+plotly>=5.22                # Graphiques de l'interface
+pandas>=2.0,<3              # Tables de l'interface
+scikit-learn>=1.4           # Recherche du mode démo (TF-IDF)
+pypdf==4.3.1                # Lecture des CV PDF (Commun)
+
+numpy<2 # Compatibilité ChromaDB 0.5.5

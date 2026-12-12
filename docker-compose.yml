@@ -1,0 +1,54 @@
+services:
+  # 1. Membre 1 : Base documentaire (CV et Offres)
+  mongodb:
+    image: mongo:7
+    container_name: recrutement_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Membre 2 : Base vectorielle (Optionnel si PersistentClient local utilisé)
+  chromadb:
+    image: chromadb/chroma:0.5.5
+    container_name: recrutement_chroma
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      - chroma_data:/chroma/chroma
+
+  # 3. Membre 3 : Cache haute performance
+  redis:
+    image: redis:7-alpine
+    container_name: recrutement_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+  # 4. Membre 4 : Base graphe (Réseau professionnel)
+  neo4j:
+    image: neo4j:5-community
+    container_name: recrutement_neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474" # Interface web Neo4j Browser
+      - "7687:7687" # Port Bolt pour Python (driver neo4j)
+    environment:
+      NEO4J_AUTH: neo4j/password123
+      NEO4J_PLUGINS: '["apoc"]'
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  mongo_data:
+  chroma_data:
+  redis_data:
+  neo4j_data:
